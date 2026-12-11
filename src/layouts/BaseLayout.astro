@@ -14,6 +14,8 @@ const {
   description = "Discover Cebu City's Christian heritage, historic landmarks, Sinulog culture, and local tourism traditions.",
   pathname,
 } = Astro.props;
+const canonicalUrl = Astro.site ? new URL(pathname, Astro.site).href : undefined;
+const socialImageUrl = Astro.site ? new URL('/images/basilica.jpg', Astro.site).href : undefined;
 ---
 
 <!doctype html>
@@ -23,6 +25,19 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#171717" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cebu City Heritage Guide" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {canonicalUrl && <link rel="sitemap" href={new URL('/sitemap-index.xml', Astro.site)} />}
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {socialImageUrl && <meta property="og:image" content={socialImageUrl} />}
+    {socialImageUrl && <meta property="og:image:alt" content="The Basilica Minore del Santo Niño in Cebu City" />}
+    {socialImageUrl && <meta name="twitter:image" content={socialImageUrl} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

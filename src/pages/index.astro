@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
+import ResponsiveImage from '../components/ResponsiveImage.astro';
 import { highlights } from '../data/highlights';
 import { landmarks } from '../data/landmarks';
 import { festivals } from '../data/festivals';
@@ -8,7 +9,7 @@ import { festivals } from '../data/festivals';
 
 <BaseLayout title="Cebu City Heritage Guide | Cradle of Christianity & Sinulog" pathname="/" description="Explore Cebu City's Christian heritage, colonial landmarks, Sinulog culture, and visitor traditions.">
   <section class="hero-home relative isolate flex min-h-[680px] items-center overflow-hidden bg-deep-charcoal text-white sm:min-h-[760px]">
-    <div class="hero-bg hero-image absolute inset-0 bg-[url('/images/basilica.jpg')]" role="img" aria-label="The Basilica Minore del Santo Niño in Cebu City"></div>
+    <ResponsiveImage src="/images/basilica.jpg" alt="The Basilica Minore del Santo Niño in Cebu City" pictureClass="hero-bg absolute inset-0" imageClass="h-full w-full object-cover" sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="absolute inset-0 bg-gradient-to-r from-deep-charcoal/95 via-deep-charcoal/72 to-deep-charcoal/25"></div>
     <div class="absolute inset-0 bg-[linear-gradient(135deg,rgba(197,161,91,.10),transparent_35%,rgba(143,29,44,.16))]"></div>
     <div class="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-antique-gold/70 to-transparent"></div>
@@ -47,10 +48,10 @@ import { festivals } from '../data/festivals';
     <div class="page-shell grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
       <div class="heritage-collage reveal relative min-h-[400px] sm:min-h-[500px] lg:min-h-[570px]">
         <figure class="editorial-photo heritage-primary-photo absolute inset-y-0 left-0 w-[82%]">
-          <img src="/images/yap-sandiego.jpg" alt="Traditional exterior of the Yap-Sandiego Ancestral House in Cebu's Parian district" loading="lazy" />
+          <ResponsiveImage src="/images/yap-sandiego.jpg" alt="Traditional exterior of the Yap-Sandiego Ancestral House in Cebu's Parian district" pictureClass="h-full" imageClass="h-full w-full object-cover" sizes="(max-width: 1023px) 82vw, 50vw" />
         </figure>
         <figure class="editorial-photo heritage-secondary-photo absolute bottom-2 right-0 h-[43%] w-[46%] border-[8px] border-light-limestone shadow-2xl">
-          <img src="/images/colon-street.jpg" alt="Colon Street, a historic downtown street in Cebu City" loading="lazy" />
+          <ResponsiveImage src="/images/colon-street.jpg" alt="Colon Street, a historic downtown street in Cebu City" pictureClass="h-full" imageClass="h-full w-full object-cover" sizes="(max-width: 1023px) 46vw, 30vw" />
         </figure>
         <span class="absolute left-4 top-4 bg-light-limestone px-4 py-2 text-[10px] font-bold uppercase tracking-[.18em] text-charcoal shadow-lg sm:left-6 sm:top-6">Architecture · Memory · Place</span>
       </div>
@@ -83,7 +84,7 @@ import { festivals } from '../data/festivals';
     <div class="grid gap-6 md:grid-cols-3">
       {highlights.map((item) => (
         <article class="reveal group overflow-hidden rounded-2xl border border-white/10 bg-white/[.035] transition duration-300 hover:-translate-y-1.5 hover:border-antique-gold/40">
-          <div class="overflow-hidden"><img src={item.image} alt={item.title} class="card-image w-full transition duration-700 group-hover:scale-[1.04]" loading="lazy" /></div>
+          <div class="overflow-hidden"><ResponsiveImage src={item.image} alt={item.title} imageClass="card-image w-full transition duration-700 group-hover:scale-[1.04]" sizes="(max-width: 767px) 100vw, 33vw" /></div>
           <div class="p-6">
             <p class="text-[11px] font-bold uppercase tracking-[.18em] text-antique-gold">{item.category}</p>
             <h3 class="mt-3 font-serif text-2xl font-bold text-white">{item.title}</h3>

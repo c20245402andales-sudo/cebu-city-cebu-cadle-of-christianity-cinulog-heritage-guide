@@ -6,14 +6,24 @@ import { festivals } from '../data/festivals';
 ---
 
 <BaseLayout title="Cebu Festivals & Living Traditions" pathname="/festivals" description="Learn about Sinulog, Gabii sa Kabilin, Fiesta Señor, and Cebu City Charter Day.">
-  <PageHeader title="Cebu's Festivals &amp; Living Traditions" subtitle="Celebrate Cebuano devotion, creativity, history, and community through traditions that bring sacred and civic life together." image="/images/sinulog.jpg" />
+  <PageHeader title="Cebu's Festivals & Living Traditions" subtitle="Celebrate Cebuano devotion, creativity, history, and community through traditions that bring sacred and civic life together." image="/images/sinulog.jpg" />
   <section class="section-pad">
     <div class="page-shell">
       <header class="reveal mb-10 max-w-3xl">
-        <p class="section-kicker">Festival Showcase</p>
-        <h2 class="font-serif text-4xl font-bold sm:text-5xl">A year of culture and community</h2>
+        <p class="section-kicker">Culture calendar</p>
+        <h2 class="font-serif text-4xl font-bold sm:text-5xl">Many ways to gather</h2>
+        <p class="mt-4 max-w-2xl text-sm leading-7 sm:text-base" style="color:var(--muted)">Explore the city's celebrations by kind: alongside festivals, Cebu's calendar includes religious observances, heritage events, and civic anniversaries. Annual schedules and venues can change, so confirm details with organizers before visiting.</p>
       </header>
-      <div class="grid gap-6">
+      <div class="reveal mb-8">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter cultural events by type">
+          <button type="button" class="event-filter" data-event-filter="all" aria-pressed="true" aria-controls="event-list">All events</button>
+          {[...new Set(festivals.map(({ eventType }) => eventType))].map((eventType) => (
+            <button type="button" class="event-filter" data-event-filter={eventType} aria-pressed="false" aria-controls="event-list">{eventType}</button>
+          ))}
+        </div>
+        <p id="event-count" class="mt-3 text-xs" role="status" aria-live="polite" style="color:var(--muted)">Showing {festivals.length} cultural experiences</p>
+      </div>
+      <div id="event-list" class="grid gap-6">
         {festivals.map((festival, index) => <FestivalCard {...festival} featured={index === 0} />)}
       </div>
     </div>
@@ -43,3 +53,25 @@ import { festivals } from '../data/festivals';
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-event-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-event-card]');
+  const count = document.querySelector('#event-count');
+
+  filters.forEach((filter) => {
+    filter.addEventListener('click', () => {
+      const selectedType = filter.dataset.eventFilter;
+      let visibleCount = 0;
+
+      filters.forEach((button) => button.setAttribute('aria-pressed', String(button === filter)));
+      cards.forEach((card) => {
+        const visible = selectedType === 'all' || card.dataset.eventType === selectedType;
+        card.hidden = !visible;
+        if (visible) visibleCount += 1;
+      });
+
+      if (count) count.textContent = `Showing ${visibleCount} cultural ${visibleCount === 1 ? 'experience' : 'experiences'}`;
+    });
+  });
+</script>

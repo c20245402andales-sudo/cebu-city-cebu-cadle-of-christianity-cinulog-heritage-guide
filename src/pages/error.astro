@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+const isDev = import.meta.env.DEV;
+---
+
+<BaseLayout title="Message Not Sent | Cebu Heritage Guide" pathname="/error" description="The Cebu Heritage Guide could not send your message.">
+  <PageHeader title="Your message wasn't sent" subtitle="Something went wrong while sending your inquiry. Please try again in a little while." image="/images/cebu-city-hall.jpg" />
+  <section class="section-pad">
+    <div class="page-shell text-center">
+      <p class="section-kicker justify-center">Visitor Inquiry</p>
+      <h2 class="font-serif text-3xl font-bold sm:text-4xl">Please try again</h2>
+      <p class="mx-auto mt-4 max-w-xl leading-7" style="color:var(--muted)">Your message could not be delivered. Check your details and try again. If the problem continues, contact the site owner.</p>
+      <a href="/visit#contact" class="mt-8 inline-flex min-h-12 items-center rounded-md bg-royal-red px-6 text-sm font-bold text-white transition hover:bg-deep-burgundy">Back to the contact form</a>
+      {isDev && (
+        <p class="editorial-card mx-auto mt-8 max-w-2xl rounded-xl p-5 text-left text-sm leading-7" style="color:var(--muted)">
+          Local setup: add <code>RESEND_API_KEY</code>, <code>CONTACT_TO_EMAIL</code>, <code>CONTACT_CC_EMAIL</code>, and <code>RESEND_FROM_EMAIL</code> to your ignored <code>.env</code> file. The sender must use a domain verified with Resend. Restart <code>npm run dev</code> after changing the file. Never share or commit your API key.
+        </p>
+      )}
+    </div>
+  </section>
+</BaseLayout>

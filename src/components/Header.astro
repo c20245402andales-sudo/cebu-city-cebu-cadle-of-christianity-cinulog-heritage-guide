@@ -51,11 +51,13 @@ const links = [
 </header>
 
 <script>
-  const themeToggle = document.querySelector('#theme-toggle');
-  const menuToggle = document.querySelector('#menu-toggle');
-  const mobileMenu = document.querySelector('#mobile-menu');
-  const themeIcon = document.querySelector('#theme-icon');
-  const setThemeControls = (theme) => {
+  type Theme = 'light' | 'dark';
+
+  const themeToggle = document.querySelector<HTMLButtonElement>('#theme-toggle');
+  const menuToggle = document.querySelector<HTMLButtonElement>('#menu-toggle');
+  const mobileMenu = document.querySelector<HTMLDivElement>('#mobile-menu');
+  const themeIcon = document.querySelector<SVGSVGElement>('#theme-icon');
+  const setThemeControls = (theme: Theme) => {
     const dark = theme === 'dark';
     themeToggle?.setAttribute('aria-pressed', String(dark));
     themeToggle?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
@@ -65,9 +67,9 @@ const links = [
         : '<path d="M20.4 15.1A8.5 8.5 0 0 1 8.9 3.6 8.5 8.5 0 1 0 20.4 15.1Z"/>';
     }
   };
-  setThemeControls(document.documentElement.dataset.theme);
+  setThemeControls(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
   themeToggle?.addEventListener('click', () => {
-    const current = document.documentElement.dataset.theme;
+    const current: Theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
     const next = current === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     localStorage.setItem('cebu-theme', next);
@@ -79,7 +81,7 @@ const links = [
     menuToggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
     mobileMenu?.classList.toggle('hidden', open);
   });
-  mobileMenu?.querySelectorAll('a').forEach((link) => {
+  mobileMenu?.querySelectorAll<HTMLAnchorElement>('a').forEach((link) => {
     link.addEventListener('click', () => {
       mobileMenu.classList.add('hidden');
       menuToggle?.setAttribute('aria-expanded', 'false');

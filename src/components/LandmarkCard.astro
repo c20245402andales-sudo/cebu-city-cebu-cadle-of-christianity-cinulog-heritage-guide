@@ -1,4 +1,6 @@
 ---
+import ResponsiveImage from './ResponsiveImage.astro';
+
 interface Props {
   name: string;
   location: string;
@@ -12,7 +14,7 @@ const { name, location, description, category, image, alt } = Astro.props;
 
 <article class="landmark-card reveal editorial-card group flex h-full flex-col overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1.5 hover:border-antique-gold/70" data-category={category} data-search={`${name} ${location} ${description} ${category}`.toLowerCase()}>
   <div class="landmark-card-image relative overflow-hidden">
-    <img src={image} alt={alt} class="card-image w-full transition duration-700 group-hover:scale-[1.045]" loading="lazy" />
+    <ResponsiveImage src={image} alt={alt} imageClass="card-image w-full transition duration-700 group-hover:scale-[1.045]" sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1023px) calc(50vw - 32px), 380px" />
     <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-deep-charcoal/45 to-transparent"></div>
     <span class="absolute bottom-4 left-5 rounded-full border border-white/30 bg-deep-charcoal/75 px-3 py-1 text-[10px] font-bold uppercase tracking-[.16em] text-coral-stone backdrop-blur-md">{category}</span>
   </div>

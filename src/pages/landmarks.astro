@@ -43,17 +43,17 @@ const categories = [...new Set(landmarks.map((landmark) => landmark.category))];
 </BaseLayout>
 
 <script>
-  const search = document.querySelector('#landmark-search');
-  const categorySelect = document.querySelector('#landmark-category');
-  const collection = document.querySelector('#landmark-collection');
-  const resultCount = document.querySelector('#landmark-result-count');
-  const emptyState = document.querySelector('#landmark-empty');
-  const cards = [...document.querySelectorAll('.landmark-card')];
-  const viewButtons = [...document.querySelectorAll('.view-toggle')];
+  const search = document.querySelector<HTMLInputElement>('#landmark-search');
+  const categorySelect = document.querySelector<HTMLSelectElement>('#landmark-category');
+  const collection = document.querySelector<HTMLDivElement>('#landmark-collection');
+  const resultCount = document.querySelector<HTMLParagraphElement>('#landmark-result-count');
+  const emptyState = document.querySelector<HTMLParagraphElement>('#landmark-empty');
+  const cards = [...document.querySelectorAll<HTMLElement>('.landmark-card')];
+  const viewButtons = [...document.querySelectorAll<HTMLButtonElement>('.view-toggle')];
 
   function filterLandmarks() {
-    const query = search instanceof HTMLInputElement ? search.value.trim().toLowerCase() : '';
-    const category = categorySelect instanceof HTMLSelectElement ? categorySelect.value : 'all';
+    const query = search?.value.trim().toLowerCase() ?? '';
+    const category = categorySelect?.value ?? 'all';
     let visibleCount = 0;
 
     cards.forEach((card) => {

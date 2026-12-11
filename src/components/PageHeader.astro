@@ -1,4 +1,6 @@
 ---
+import ResponsiveImage from './ResponsiveImage.astro';
+
 interface Props {
   title: string;
   subtitle: string;
@@ -9,7 +11,7 @@ const { title, subtitle, image, eyebrow = "Cebu City, Philippines" } = Astro.pro
 ---
 
 <section class="relative isolate min-h-[430px] overflow-hidden bg-deep-charcoal text-white sm:min-h-[470px]">
-  <img src={image} alt="" class="page-header-bg absolute inset-0 h-full w-full object-cover" />
+  <ResponsiveImage src={image} alt="" pictureClass="page-header-bg absolute inset-0 h-full w-full" imageClass="h-full w-full object-cover" sizes="100vw" loading="eager" fetchpriority="high" />
   <div class="absolute inset-0 bg-gradient-to-r from-deep-charcoal/95 via-deep-charcoal/78 to-deep-charcoal/25"></div>
   <div class="absolute inset-0 bg-[linear-gradient(135deg,rgba(197,161,91,.12),transparent_38%,rgba(143,29,44,.12))]"></div>
   <div class="page-shell relative flex min-h-[430px] items-end py-16 sm:min-h-[470px] sm:py-20">

@@ -1,30 +1,37 @@
 ---
+import ResponsiveImage from './ResponsiveImage.astro';
+
 interface Props {
   name: string;
-  category: string;
+  eventType: string;
   period: string;
+  location: string;
   significance: string;
   description: string;
   image: string;
   alt: string;
   featured?: boolean;
 }
-const { name, category, period, significance, description, image, alt, featured = false } = Astro.props;
+const { name, eventType, period, location, significance, description, image, alt, featured = false } = Astro.props;
 ---
 
-<article class:list={["festival-card reveal editorial-card grid overflow-hidden", featured ? "festival-feature mb-4" : "rounded-xl md:grid-cols-[300px_1fr]"]}>
+<article data-event-card data-event-type={eventType} class:list={["festival-card reveal editorial-card grid overflow-hidden", featured ? "festival-feature mb-4" : "rounded-xl md:grid-cols-[300px_1fr]"]}>
   <div class="festival-image relative min-h-64 overflow-hidden md:min-h-[300px]">
-    <img src={image} alt={alt} class="h-full w-full object-cover transition duration-700 hover:scale-[1.035]" loading={featured ? "eager" : "lazy"} fetchpriority={featured ? "high" : "auto"} />
+    <ResponsiveImage src={image} alt={alt} pictureClass="h-full w-full" imageClass="h-full w-full object-cover transition duration-700 hover:scale-[1.035]" loading={featured ? "eager" : "lazy"} fetchpriority={featured ? "high" : "auto"} sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 600px" />
     <div class="absolute inset-0 bg-gradient-to-t from-deep-charcoal/40 via-transparent to-transparent"></div>
-    {featured && <span class="absolute bottom-5 left-5 bg-royal-red px-4 py-2 text-[10px] font-bold uppercase tracking-[.2em] text-white">Festival spotlight</span>}
+    {featured && <span class="absolute bottom-5 left-5 bg-royal-red px-4 py-2 text-[10px] font-bold uppercase tracking-[.2em] text-white">Sinulog spotlight</span>}
   </div>
   <div class:list={["flex flex-col justify-center p-6 sm:p-8 lg:p-10", featured && "sm:p-10 lg:p-12"]}>
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <p class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-red">{category}</p>
+      <p class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-red">{eventType}</p>
       <p class="rounded-full border px-3 py-1 text-xs font-bold" style="border-color:var(--line); color:var(--muted)">{period}</p>
     </div>
     <h3 class="mt-4 font-serif font-bold" class:list={[featured ? "text-4xl sm:text-5xl" : "text-3xl"]}>{name}</h3>
     <p class:list={["mt-3 leading-7", featured ? "festival-description text-base" : "text-sm"]} style="color:var(--muted)">{description}</p>
     <p class="mt-4 border-l-2 border-antique-gold pl-4 text-sm leading-7" style="color:var(--muted)"><strong style="color:var(--text)">Cultural significance:</strong> {significance}</p>
+    <dl class="mt-5 grid gap-1 border-t pt-4 text-sm sm:grid-cols-[5rem_1fr] sm:gap-3" style="border-color:var(--line)">
+      <dt class="font-bold uppercase tracking-[.12em]" style="color:var(--muted)">Where</dt>
+      <dd class="m-0 leading-6" style="color:var(--text)">{location}</dd>
+    </dl>
   </div>
 </article>

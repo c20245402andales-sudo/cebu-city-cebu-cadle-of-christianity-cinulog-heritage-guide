@@ -1,0 +1,29 @@
+---
+import { getResponsiveImage } from '../utils/responsiveImages';
+
+interface Props {
+  src: string;
+  alt: string;
+  pictureClass?: string;
+  imageClass?: string;
+  sizes?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+}
+
+const {
+  src,
+  alt,
+  pictureClass,
+  imageClass,
+  sizes = '100vw',
+  loading = 'lazy',
+  fetchpriority = 'auto',
+} = Astro.props;
+const { width, height, srcSet } = getResponsiveImage(src);
+---
+
+<picture class:list={['block', pictureClass]}>
+  <source type="image/webp" srcset={srcSet} sizes={sizes} />
+  <img src={src} alt={alt} width={width} height={height} class={imageClass} loading={loading} fetchpriority={fetchpriority} decoding="async" />
+</picture>

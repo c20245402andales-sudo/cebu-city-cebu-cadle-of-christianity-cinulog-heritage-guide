@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<BaseLayout title="Thank You | Cebu Heritage Guide" pathname="/thanks" description="Your message to the Cebu Heritage Guide was successfully sent.">
+  <PageHeader title="Thank you for reaching out" subtitle="Your message has been sent. We appreciate your interest in Cebu's heritage and visitor information." image="/images/yap-sandiego.jpg" />
+  <section class="section-pad">
+    <div class="page-shell text-center">
+      <p class="section-kicker justify-center">Cebu Heritage Guide</p>
+      <h2 class="font-serif text-3xl font-bold sm:text-4xl">Continue exploring Cebu</h2>
+      <p class="mx-auto mt-4 max-w-xl leading-7" style="color:var(--muted)">Discover the city's landmarks, living traditions, and practical visitor guidance.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/landmarks" class="inline-flex min-h-12 items-center rounded-md bg-royal-red px-6 text-sm font-bold text-white transition hover:bg-deep-burgundy">Explore landmarks</a>
+        <a href="/" class="inline-flex min-h-12 items-center rounded-md border px-6 text-sm font-bold transition hover:bg-[var(--surface)]" style="border-color:var(--line)">Return home</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
