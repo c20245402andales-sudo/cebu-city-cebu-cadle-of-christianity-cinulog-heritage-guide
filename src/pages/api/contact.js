@@ -1,10 +1,5 @@
 import { Resend } from 'resend';
-import {
-  CONTACT_CC_EMAIL,
-  CONTACT_TO_EMAIL,
-  RESEND_API_KEY,
-  RESEND_FROM_EMAIL,
-} from 'astro:env/server';
+import { CONTACT_TO_EMAIL, RESEND_API_KEY } from 'astro:env/server';
 
 export const prerender = false;
 
@@ -97,18 +92,8 @@ export async function POST({ request, clientAddress }) {
     }
 
     const toEmail = CONTACT_TO_EMAIL?.trim();
-    const ccEmail = CONTACT_CC_EMAIL?.trim();
-    const fromEmail = RESEND_FROM_EMAIL?.trim();
 
-    if (
-      !RESEND_API_KEY ||
-      !toEmail ||
-      !isValidEmail(toEmail) ||
-      !ccEmail ||
-      !isValidEmail(ccEmail) ||
-      !fromEmail ||
-      !isValidEmail(fromEmail)
-    ) {
+    if (!RESEND_API_KEY || !toEmail || !isValidEmail(toEmail)) {
       console.error('[contact] Email delivery is not configured.');
       return redirectTo('/error');
     }
@@ -127,9 +112,8 @@ export async function POST({ request, clientAddress }) {
 
     const resend = new Resend(RESEND_API_KEY);
     const { data, error } = await resend.emails.send({
-      from: fromEmail,
+      from: 'Portfolio Contact <onboarding@resend.dev>',
       to: toEmail,
-      cc: ccEmail,
       replyTo: email,
       subject: 'New message from the Cebu Heritage Guide',
       text,

@@ -14,7 +14,7 @@ const isDev = import.meta.env.DEV;
       <a href="/visit#contact" class="mt-8 inline-flex min-h-12 items-center rounded-md bg-royal-red px-6 text-sm font-bold text-white transition hover:bg-deep-burgundy">Back to the contact form</a>
       {isDev && (
         <p class="editorial-card mx-auto mt-8 max-w-2xl rounded-xl p-5 text-left text-sm leading-7" style="color:var(--muted)">
-          Local setup: add <code>RESEND_API_KEY</code>, <code>CONTACT_TO_EMAIL</code>, <code>CONTACT_CC_EMAIL</code>, and <code>RESEND_FROM_EMAIL</code> to your ignored <code>.env</code> file. The sender must use a domain verified with Resend. Restart <code>npm run dev</code> after changing the file. Never share or commit your API key.
+          Local setup: add <code>RESEND_API_KEY</code> and <code>CONTACT_TO_EMAIL</code> to your ignored <code>.env</code> file. With the Resend test sender, the recipient must be the email registered to your Resend account. Restart <code>npm run dev</code> after changing the file. Never share or commit your API key.
         </p>
       )}
     </div>

@@ -83,11 +83,10 @@ The contact form submits to an Astro server route and uses Resend. The website p
 
 1. Copy `.env.example` to `.env` for local testing. Restart the dev server after changing `.env`.
 2. Set `RESEND_API_KEY` to a private Resend API key.
-3. Set `CONTACT_TO_EMAIL` to your inbox and `CONTACT_CC_EMAIL` to the teacher's inbox.
-4. Verify a domain you own in Resend, then set `RESEND_FROM_EMAIL` to a sender address on that verified domain. Do not use a Gmail address as the sender.
-5. Add all four values to the Vercel project's Environment Variables for the deployment environments you use, then redeploy.
+3. Set `CONTACT_TO_EMAIL` to the email address registered to your Resend account.
+4. Add both values to the Vercel project's Environment Variables, then redeploy.
 
-Each accepted inquiry is sent to `CONTACT_TO_EMAIL` and copied to `CONTACT_CC_EMAIL`; the visitor's address is used only as `replyTo`. The former test sender, `onboarding@resend.dev`, is not used because Resend restricts it to the account email. A verified sender domain is needed to send reliably to both inboxes. Do not commit `.env` files or API keys. The included `.env.example` contains placeholders only.
+Each accepted inquiry is sent to `CONTACT_TO_EMAIL` using Resend's test sender, `onboarding@resend.dev`; the visitor's address is used only as `replyTo`. Resend restricts this test sender to the account's registered email, so `CONTACT_TO_EMAIL` must match that address. Sending to another recipient requires a verified domain and a sender address under that domain. Do not commit `.env` files or API keys. The included `.env.example` contains placeholders only.
 
 ## Deployment
 
