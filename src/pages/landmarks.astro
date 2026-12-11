@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks';
+---
+
+<BaseLayout title="Cebu Historic Landmarks | Cebu Heritage Guide" pathname="/landmarks" description="Explore six major Cebu heritage landmarks and historic places.">
+  <PageHeader title="Cebu's Historic Landmarks" subtitle="From sacred spaces and Spanish-era fortifications to ancestral homes and historic streets, discover the places that reveal Cebu's layered architectural and cultural story." image="/images/basilica.jpg" />
+  <section class="section-pad">
+    <div class="page-shell">
+      <header class="reveal mb-10 max-w-3xl">
+        <p class="mb-3 text-xs font-bold uppercase tracking-[.24em] text-antique-gold">Heritage Catalog</p>
+        <h2 class="font-serif text-4xl font-bold sm:text-5xl">Architecture of faith and memory</h2>
+        <p class="mt-4 leading-7" style="color:var(--muted)">These landmarks represent major chapters in Cebu’s religious, colonial, commercial, and community history.</p>
+      </header>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {landmarks.map((landmark) => <LandmarkCard {...landmark} />)}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

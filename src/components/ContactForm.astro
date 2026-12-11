@@ -1,0 +1,59 @@
+<section class="surface rounded-xl border p-6 shadow-[0_16px_50px_rgba(36,35,34,.08)] sm:p-8" style="border-color:var(--line)">
+  <h2 class="font-serif text-3xl font-bold">Tourism Inquiry</h2>
+  <p class="mt-2 text-sm" style="color:var(--muted)">Share a question or feedback for this visitor guide.</p>
+  <form id="visitor-form" class="mt-7 grid gap-5" novalidate>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="full-name" class="mb-2 block text-sm font-bold">Full Name</label>
+        <input id="full-name" name="fullName" class="form-control" type="text" autocomplete="name" required />
+      </div>
+      <div>
+        <label for="email" class="mb-2 block text-sm font-bold">Email Address</label>
+        <input id="email" name="email" class="form-control" type="email" autocomplete="email" required />
+      </div>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for="subject" class="mb-2 block text-sm font-bold">Subject</label>
+        <input id="subject" name="subject" class="form-control" type="text" required />
+      </div>
+      <div>
+        <label for="category" class="mb-2 block text-sm font-bold">Inquiry Category</label>
+        <select id="category" name="category" class="form-control" required>
+          <option value="">Choose a category</option>
+          <option>Landmarks</option>
+          <option>Festivals</option>
+          <option>Transportation</option>
+          <option>Accessibility</option>
+          <option>General Feedback</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <label for="message" class="mb-2 block text-sm font-bold">Message</label>
+      <textarea id="message" name="message" class="form-control min-h-36 resize-y" required></textarea>
+    </div>
+    <button type="submit" class="min-h-12 rounded-md bg-royal-red px-6 text-sm font-bold text-white transition hover:bg-deep-burgundy">Submit Inquiry</button>
+    <p id="form-feedback" role="status" aria-live="polite" class="hidden rounded-md border px-4 py-3 text-sm" style="border-color:var(--line)"></p>
+  </form>
+</section>
+
+<script>
+  const form = document.querySelector('#visitor-form');
+  const feedback = document.querySelector('#form-feedback');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!(form instanceof HTMLFormElement)) return;
+    const valid = form.checkValidity();
+    feedback?.classList.remove('hidden');
+    if (!valid) {
+      feedback!.textContent = 'Please complete all required fields with a valid email address.';
+      feedback!.style.color = '#8F1D2C';
+      form.reportValidity();
+      return;
+    }
+    feedback!.textContent = 'Thank you. Your inquiry has been prepared for review.';
+    feedback!.style.color = '#2F6B4F';
+    form.reset();
+  });
+</script>

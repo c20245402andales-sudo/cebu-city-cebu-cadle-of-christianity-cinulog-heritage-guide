@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import { highlights } from '../data/highlights';
+---
+
+<BaseLayout title="Cebu City Heritage Guide | Cradle of Christianity & Sinulog" pathname="/" description="Explore Cebu City's Christian heritage, colonial landmarks, Sinulog culture, and visitor traditions.">
+  <section class="hero-home relative isolate flex min-h-[680px] items-center overflow-hidden bg-deep-charcoal text-white sm:min-h-[720px]">
+    <div class="hero-bg hero-image absolute inset-0 bg-[url('/images/basilica.jpg')]" role="img" aria-label="The Basilica Minore del Santo Niño in Cebu City"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-deep-charcoal/95 via-deep-charcoal/78 to-deep-charcoal/35"></div>
+    <div class="page-shell relative py-24">
+      <div class="max-w-3xl border-l-4 border-antique-gold pl-6 sm:pl-10">
+        <p class="hero-kicker mb-5 text-xs font-bold uppercase tracking-[.32em] text-antique-gold">Cebu City, Cebu · Philippines</p>
+        <p class="font-serif text-xl text-coral-stone sm:text-2xl">Cebu City, Cebu</p>
+        <h1 class="hero-title mt-3 font-serif text-5xl font-bold leading-[.92] sm:text-7xl lg:text-8xl">Cradle of Christianity &amp; Sinulog Heritage</h1>
+        <p class="hero-description mt-7 max-w-2xl text-base leading-8 text-coral-stone sm:text-lg">Discover the place where Philippine Christian history took enduring root, where colonial architecture meets living devotion, and where Cebuano culture is celebrated in faith and festival.</p>
+        <div class="hero-actions mt-9 flex flex-wrap gap-3">
+          <a href="/landmarks" class="rounded-md bg-royal-red px-6 py-4 text-sm font-bold text-white shadow-lg transition hover:bg-deep-burgundy">Explore Heritage</a>
+          <a href="/festivals" class="rounded-md border border-antique-gold px-6 py-4 text-sm font-bold text-white transition hover:bg-white/10">Discover Festivals</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Section eyebrow="Destination Overview" title="Where history, faith, and community endure">
+    <div class="grid items-start gap-10 lg:grid-cols-[1.15fr_.85fr]">
+      <div class="reveal">
+        <p class="max-w-3xl text-lg leading-9" style="color:var(--muted)">Cebu City stands among the Philippines’ most historically significant destinations. Its story reaches across centuries—from early encounters and the arrival of Christianity to Spanish colonial administration and the growth of a distinctly Cebuano cultural identity.</p>
+        <p class="mt-5 max-w-3xl leading-8" style="color:var(--muted)">Historic churches, fortifications, ancestral homes, and old urban streets preserve the city’s architectural legacy. Religious traditions remain central to community life, especially devotion to the Santo Niño, while celebrations such as the Sinulog festival unite sacred practice with dance, music, pageantry, and civic pride.</p>
+      </div>
+      <aside class="reveal heritage-grid rounded-xl border p-7" style="border-color:var(--line); background-color:var(--surface)">
+        <p class="text-xs font-bold uppercase tracking-[.2em] text-royal-red">Cultural identity</p>
+        <dl class="mt-5 divide-y">
+          <div class="py-4"><dt class="font-serif text-xl font-bold">Christian Heritage</dt><dd class="mt-1 text-sm" style="color:var(--muted)">Faith traditions rooted in Cebu’s earliest colonial history</dd></div>
+          <div class="py-4"><dt class="font-serif text-xl font-bold">Colonial Architecture</dt><dd class="mt-1 text-sm" style="color:var(--muted)">Stone churches, forts, houses, and historic streets</dd></div>
+          <div class="py-4"><dt class="font-serif text-xl font-bold">Living Celebrations</dt><dd class="mt-1 text-sm" style="color:var(--muted)">Sinulog and community traditions shared across generations</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </Section>
+
+  <Section eyebrow="Featured Highlights" title="Begin your Cebu heritage journey" dark>
+    <div class="grid gap-6 md:grid-cols-3">
+      {highlights.map((item) => (
+        <article class="reveal group overflow-hidden rounded-xl border border-white/10 bg-white/[.03] transition hover:-translate-y-1">
+          <img src={item.image} alt={item.title} class="card-image w-full" loading="lazy" />
+          <div class="p-6">
+            <p class="text-[11px] font-bold uppercase tracking-[.18em] text-antique-gold">{item.category}</p>
+            <h3 class="mt-3 font-serif text-2xl font-bold text-white">{item.title}</h3>
+            <p class="mt-3 text-sm leading-7 text-coral-stone/75">{item.description}</p>
+            <a href={item.link} class="mt-5 inline-block text-sm font-bold text-antique-gold">Learn more <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section eyebrow="Explore More" title="Plan a meaningful discovery">
+    <div class="grid gap-5 md:grid-cols-3">
+      <a href="/landmarks" class="reveal rounded-xl border p-7 transition hover:-translate-y-1" style="border-color:var(--line); background:var(--surface)">
+        <p class="text-xs font-bold uppercase tracking-[.18em] text-royal-red">01 · Architecture</p>
+        <h3 class="mt-4 font-serif text-3xl font-bold">Heritage &amp; Landmarks</h3>
+        <p class="mt-3 text-sm leading-7" style="color:var(--muted)">Walk through churches, forts, ancestral homes, and historic streets.</p>
+      </a>
+      <a href="/festivals" class="reveal rounded-xl border p-7 transition hover:-translate-y-1" style="border-color:var(--line); background:var(--surface)">
+        <p class="text-xs font-bold uppercase tracking-[.18em] text-royal-red">02 · Tradition</p>
+        <h3 class="mt-4 font-serif text-3xl font-bold">Festivals &amp; Culture</h3>
+        <p class="mt-3 text-sm leading-7" style="color:var(--muted)">Experience Cebuano devotion, heritage, performance, and civic pride.</p>
+      </a>
+      <a href="/visit" class="reveal rounded-xl border p-7 transition hover:-translate-y-1" style="border-color:var(--line); background:var(--surface)">
+        <p class="text-xs font-bold uppercase tracking-[.18em] text-royal-red">03 · Practical Guide</p>
+        <h3 class="mt-4 font-serif text-3xl font-bold">Visitor Guide</h3>
+        <p class="mt-3 text-sm leading-7" style="color:var(--muted)">Prepare for transport, weather, local customs, and a respectful visit.</p>
+      </a>
+    </div>
+  </Section>
+</BaseLayout>

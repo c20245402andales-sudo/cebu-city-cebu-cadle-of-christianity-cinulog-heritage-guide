@@ -1,0 +1,82 @@
+---
+interface Props { pathname: string }
+const { pathname } = Astro.props;
+const links = [
+  ['/', 'Home'],
+  ['/landmarks', 'Heritage'],
+  ['/festivals', 'Festivals'],
+  ['/visit', 'Visitor Guide'],
+];
+---
+
+<header class="sticky top-0 z-50 border-b" style="background: color-mix(in srgb, var(--page-bg) 94%, transparent); border-color: var(--line); backdrop-filter: blur(14px);">
+  <nav class="page-shell flex h-20 items-center justify-between" aria-label="Primary navigation">
+    <a href="/" class="group flex items-center gap-3" aria-label="Cebu Heritage Guide home">
+      <span class="grid h-11 w-11 place-items-center rounded-full border-2 border-antique-gold bg-royal-red text-xl font-bold text-white">C</span>
+      <span>
+        <span class="block font-serif text-xl font-bold leading-none">Cebu Heritage</span>
+        <span class="mt-1 block text-[10px] font-bold uppercase tracking-[.24em]" style="color:var(--muted)">City Guide</span>
+      </span>
+    </a>
+
+    <div class="hidden items-center gap-7 md:flex">
+      {links.map(([href, label]) => (
+        <a
+          href={href}
+          class:list={["relative py-3 text-sm font-semibold", pathname === href && "text-royal-red"]}
+          aria-current={pathname === href ? "page" : undefined}
+        >
+          {label}
+          {pathname === href && <span class="absolute bottom-0 left-0 h-[2px] w-full bg-antique-gold"></span>}
+        </a>
+      ))}
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button id="theme-toggle" type="button" class="grid h-10 w-10 place-items-center rounded-full border" style="border-color:var(--line)" aria-label="Switch theme" aria-pressed="false">
+        <svg id="theme-icon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <button id="menu-toggle" type="button" class="grid h-10 w-10 place-items-center rounded-full border md:hidden" style="border-color:var(--line)" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobile-menu" class="hidden border-t md:hidden" style="border-color:var(--line); background:var(--surface)">
+    <div class="page-shell flex flex-col py-3">
+      {links.map(([href, label]) => (
+        <a href={href} class="border-b py-3 text-sm font-semibold" style="border-color:var(--line)" aria-current={pathname === href ? "page" : undefined}>{label}</a>
+      ))}
+    </div>
+  </div>
+</header>
+
+<script>
+  const themeToggle = document.querySelector('#theme-toggle');
+  const menuToggle = document.querySelector('#menu-toggle');
+  const mobileMenu = document.querySelector('#mobile-menu');
+  const themeIcon = document.querySelector('#theme-icon');
+  const setThemeControls = (theme) => {
+    const dark = theme === 'dark';
+    themeToggle?.setAttribute('aria-pressed', String(dark));
+    themeToggle?.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    if (themeIcon) {
+      themeIcon.innerHTML = dark
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>'
+        : '<path d="M20.4 15.1A8.5 8.5 0 0 1 8.9 3.6 8.5 8.5 0 1 0 20.4 15.1Z"/>';
+    }
+  };
+  setThemeControls(document.documentElement.dataset.theme);
+  themeToggle?.addEventListener('click', () => {
+    const current = document.documentElement.dataset.theme;
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('cebu-theme', next);
+    setThemeControls(next);
+  });
+  menuToggle?.addEventListener('click', () => {
+    const open = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!open));
+    menuToggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+    mobileMenu?.classList.toggle('hidden', open);
+  });
+</script>

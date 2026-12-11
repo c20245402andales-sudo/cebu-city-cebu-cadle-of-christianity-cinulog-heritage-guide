@@ -1,0 +1,21 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+  image: string;
+  eyebrow?: string;
+}
+const { title, subtitle, image, eyebrow = "Cebu City, Philippines" } = Astro.props;
+---
+
+<section class="relative isolate min-h-[390px] overflow-hidden bg-deep-charcoal text-white">
+  <img src={image} alt="" class="page-header-bg absolute inset-0 h-full w-full object-cover" />
+  <div class="absolute inset-0 bg-gradient-to-r from-deep-charcoal/95 via-deep-charcoal/75 to-deep-charcoal/35"></div>
+  <div class="page-shell relative flex min-h-[390px] items-end py-16">
+    <div class="page-header-content max-w-3xl border-l-4 border-antique-gold pl-6 sm:pl-8">
+      <p class="mb-4 text-xs font-bold uppercase tracking-[.28em] text-antique-gold">{eyebrow}</p>
+      <h1 class="font-serif text-5xl font-bold leading-[.95] sm:text-6xl lg:text-7xl">{title}</h1>
+      <p class="mt-5 max-w-2xl text-base leading-7 text-coral-stone sm:text-lg">{subtitle}</p>
+    </div>
+  </div>
+</section>
