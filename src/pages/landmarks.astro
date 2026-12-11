@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import LandmarkCard from '../components/LandmarkCard.astro';
 import { landmarks } from '../data/landmarks';
+
+const categories = [...new Set(landmarks.map((landmark) => landmark.category))];
 ---
 
 <BaseLayout title="Cebu Historic Landmarks | Cebu Heritage Guide" pathname="/landmarks" description="Explore six major Cebu heritage landmarks and historic places.">
@@ -10,13 +12,75 @@ import { landmarks } from '../data/landmarks';
   <section class="section-pad">
     <div class="page-shell">
       <header class="reveal mb-10 max-w-3xl">
-        <p class="mb-3 text-xs font-bold uppercase tracking-[.24em] text-antique-gold">Heritage Catalog</p>
+        <p class="section-kicker">Heritage Catalog</p>
         <h2 class="font-serif text-4xl font-bold sm:text-5xl">Architecture of faith and memory</h2>
         <p class="mt-4 leading-7" style="color:var(--muted)">These landmarks represent major chapters in Cebu’s religious, colonial, commercial, and community history.</p>
       </header>
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div class="mb-8 grid gap-4 rounded-xl border p-4 sm:grid-cols-[1fr_auto_auto] sm:items-end sm:p-5" style="border-color:var(--line); background:var(--surface)">
+        <div>
+          <label for="landmark-search" class="mb-2 block text-sm font-bold">Search landmarks</label>
+          <input id="landmark-search" class="form-control" type="search" placeholder="Search by name, location, or history" autocomplete="off" />
+        </div>
+        <div>
+          <label for="landmark-category" class="mb-2 block text-sm font-bold">Category</label>
+          <select id="landmark-category" class="form-control sm:min-w-52">
+            <option value="all">All categories</option>
+            {categories.map((category) => <option value={category}>{category}</option>)}
+          </select>
+        </div>
+        <div class="flex min-h-12 items-center gap-1 rounded-lg border p-1" role="group" aria-label="Landmark display">
+          <button type="button" class="view-toggle rounded-md px-3 py-2 text-sm font-bold" data-view="grid" aria-pressed="true">Grid</button>
+          <button type="button" class="view-toggle rounded-md px-3 py-2 text-sm font-bold" data-view="list" aria-pressed="false">List</button>
+        </div>
+      </div>
+      <p id="landmark-result-count" class="mb-5 text-sm" style="color:var(--muted)" role="status" aria-live="polite">Showing {landmarks.length} landmarks</p>
+      <div id="landmark-collection" class="landmark-collection grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {landmarks.map((landmark) => <LandmarkCard {...landmark} />)}
       </div>
+      <p id="landmark-empty" class="hidden py-12 text-center font-serif text-2xl" style="color:var(--muted)">No landmarks match your search. Try another term or category.</p>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const search = document.querySelector('#landmark-search');
+  const categorySelect = document.querySelector('#landmark-category');
+  const collection = document.querySelector('#landmark-collection');
+  const resultCount = document.querySelector('#landmark-result-count');
+  const emptyState = document.querySelector('#landmark-empty');
+  const cards = [...document.querySelectorAll('.landmark-card')];
+  const viewButtons = [...document.querySelectorAll('.view-toggle')];
+
+  function filterLandmarks() {
+    const query = search instanceof HTMLInputElement ? search.value.trim().toLowerCase() : '';
+    const category = categorySelect instanceof HTMLSelectElement ? categorySelect.value : 'all';
+    let visibleCount = 0;
+
+    cards.forEach((card) => {
+      const matchesSearch = (card.dataset.search || '').includes(query);
+      const matchesCategory = category === 'all' || card.dataset.category === category;
+      const visible = matchesSearch && matchesCategory;
+      card.classList.toggle('hidden', !visible);
+      if (visible) visibleCount += 1;
+    });
+
+    if (resultCount) resultCount.textContent = `Showing ${visibleCount} of ${cards.length} landmarks`;
+    emptyState?.classList.toggle('hidden', visibleCount > 0);
+  }
+
+  search?.addEventListener('input', filterLandmarks);
+  categorySelect?.addEventListener('change', filterLandmarks);
+  viewButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const view = button.dataset.view;
+      if (!collection || (view !== 'grid' && view !== 'list')) return;
+      collection.dataset.view = view;
+      viewButtons.forEach((item) => {
+        const selected = item === button;
+        item.setAttribute('aria-pressed', String(selected));
+        item.classList.toggle('bg-royal-red', selected);
+        item.classList.toggle('text-white', selected);
+      });
+    });
+  });
+</script>

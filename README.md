@@ -15,12 +15,14 @@ A responsive four-page cultural heritage and tourism guide for Cebu City, Cebu. 
 - Four accessible, independently routed pages
 - Shared layout, header, footer, page header, section, and card components
 - Structured landmark, festival, and highlight data
+- Landmark search, category filtering, and grid/list views
+- Editorial Sinulog feature and heritage-led home storytelling
 - Persistent light/dark theme with `localStorage`
 - GSAP page and scroll reveal animations
 - Scroll progress indicator
 - Reduced-motion support
 - Responsive visitor inquiry form
-- Authentic Cebu imagery with descriptive alternative text
+- Locally served, optimized Cebu imagery with descriptive alternative text
 
 ## Routes
 

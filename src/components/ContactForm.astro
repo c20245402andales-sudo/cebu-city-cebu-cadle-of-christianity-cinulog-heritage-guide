@@ -1,6 +1,7 @@
-<section class="surface rounded-xl border p-6 shadow-[0_16px_50px_rgba(36,35,34,.08)] sm:p-8" style="border-color:var(--line)">
-  <h2 class="font-serif text-3xl font-bold">Tourism Inquiry</h2>
-  <p class="mt-2 text-sm" style="color:var(--muted)">Share a question or feedback for this visitor guide.</p>
+<section class="editorial-card rounded-2xl p-6 sm:p-8">
+  <p class="text-[11px] font-bold uppercase tracking-[.18em] text-royal-red">Visitor feedback</p>
+  <h2 class="mt-2 font-serif text-3xl font-bold sm:text-4xl">Tourism Inquiry</h2>
+  <p class="mt-3 text-sm leading-6" style="color:var(--muted)">Share a question or feedback for this visitor guide. This form currently demonstrates frontend form behavior only.</p>
   <form id="visitor-form" class="mt-7 grid gap-5" novalidate>
     <div class="grid gap-5 sm:grid-cols-2">
       <div>
@@ -33,7 +34,7 @@
       <label for="message" class="mb-2 block text-sm font-bold">Message</label>
       <textarea id="message" name="message" class="form-control min-h-36 resize-y" required></textarea>
     </div>
-    <button type="submit" class="min-h-12 rounded-md bg-royal-red px-6 text-sm font-bold text-white transition hover:bg-deep-burgundy">Submit Inquiry</button>
+    <button type="submit" class="min-h-12 rounded-md bg-royal-red px-6 text-sm font-bold text-white shadow-[0_10px_24px_rgba(143,29,44,.20)] transition hover:-translate-y-0.5 hover:bg-deep-burgundy">Submit Inquiry <span aria-hidden="true">→</span></button>
     <p id="form-feedback" role="status" aria-live="polite" class="hidden rounded-md border px-4 py-3 text-sm" style="border-color:var(--line)"></p>
   </form>
 </section>
@@ -52,7 +53,7 @@
       form.reportValidity();
       return;
     }
-    feedback!.textContent = 'Thank you. Your inquiry has been prepared for review.';
+    feedback!.textContent = 'Thank you. This form demo validated your details; it does not send or store inquiries.';
     feedback!.style.color = '#2F6B4F';
     form.reset();
   });

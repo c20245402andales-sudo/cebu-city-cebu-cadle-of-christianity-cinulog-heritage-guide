@@ -2,21 +2,25 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Section from '../components/Section.astro';
 import { highlights } from '../data/highlights';
+import { landmarks } from '../data/landmarks';
+import { festivals } from '../data/festivals';
 ---
 
 <BaseLayout title="Cebu City Heritage Guide | Cradle of Christianity & Sinulog" pathname="/" description="Explore Cebu City's Christian heritage, colonial landmarks, Sinulog culture, and visitor traditions.">
-  <section class="hero-home relative isolate flex min-h-[680px] items-center overflow-hidden bg-deep-charcoal text-white sm:min-h-[720px]">
+  <section class="hero-home relative isolate flex min-h-[680px] items-center overflow-hidden bg-deep-charcoal text-white sm:min-h-[760px]">
     <div class="hero-bg hero-image absolute inset-0 bg-[url('/images/basilica.jpg')]" role="img" aria-label="The Basilica Minore del Santo Niño in Cebu City"></div>
-    <div class="absolute inset-0 bg-gradient-to-r from-deep-charcoal/95 via-deep-charcoal/78 to-deep-charcoal/35"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-deep-charcoal/95 via-deep-charcoal/72 to-deep-charcoal/25"></div>
+    <div class="absolute inset-0 bg-[linear-gradient(135deg,rgba(197,161,91,.10),transparent_35%,rgba(143,29,44,.16))]"></div>
+    <div class="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-antique-gold/70 to-transparent"></div>
     <div class="page-shell relative py-24">
-      <div class="max-w-3xl border-l-4 border-antique-gold pl-6 sm:pl-10">
+      <div class="max-w-4xl border-l-4 border-antique-gold pl-6 sm:pl-10">
         <p class="hero-kicker mb-5 text-xs font-bold uppercase tracking-[.32em] text-antique-gold">Cebu City, Cebu · Philippines</p>
         <p class="font-serif text-xl text-coral-stone sm:text-2xl">Cebu City, Cebu</p>
-        <h1 class="hero-title mt-3 font-serif text-5xl font-bold leading-[.92] sm:text-7xl lg:text-8xl">Cradle of Christianity &amp; Sinulog Heritage</h1>
-        <p class="hero-description mt-7 max-w-2xl text-base leading-8 text-coral-stone sm:text-lg">Discover the place where Philippine Christian history took enduring root, where colonial architecture meets living devotion, and where Cebuano culture is celebrated in faith and festival.</p>
-        <div class="hero-actions mt-9 flex flex-wrap gap-3">
-          <a href="/landmarks" class="rounded-md bg-royal-red px-6 py-4 text-sm font-bold text-white shadow-lg transition hover:bg-deep-burgundy">Explore Heritage</a>
-          <a href="/festivals" class="rounded-md border border-antique-gold px-6 py-4 text-sm font-bold text-white transition hover:bg-white/10">Discover Festivals</a>
+        <h1 class="hero-title mt-3 max-w-4xl font-serif text-5xl font-bold leading-[.88] sm:text-7xl lg:text-[6.5rem]">Cradle of Christianity &amp; Sinulog Heritage</h1>
+        <p class="hero-description mt-7 max-w-2xl text-base leading-8 text-coral-stone sm:text-lg">Walk through centuries of faith, colonial memory, ancestral architecture, and living Cebuano celebration in the Philippines' historic Queen City of the South.</p>
+        <div class="hero-actions mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href="/landmarks" class="grid min-h-14 place-items-center rounded-md bg-royal-red px-7 text-sm font-bold text-white shadow-[0_16px_35px_rgba(143,29,44,.30)] transition hover:-translate-y-0.5 hover:bg-deep-burgundy sm:min-h-12">Explore Heritage <span class="ml-2" aria-hidden="true">→</span></a>
+          <a href="/festivals" class="grid min-h-14 place-items-center rounded-md border border-antique-gold/80 px-7 text-sm font-bold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/10 sm:min-h-12">Discover Festivals</a>
         </div>
       </div>
     </div>
@@ -28,7 +32,7 @@ import { highlights } from '../data/highlights';
         <p class="max-w-3xl text-lg leading-9" style="color:var(--muted)">Cebu City stands among the Philippines’ most historically significant destinations. Its story reaches across centuries—from early encounters and the arrival of Christianity to Spanish colonial administration and the growth of a distinctly Cebuano cultural identity.</p>
         <p class="mt-5 max-w-3xl leading-8" style="color:var(--muted)">Historic churches, fortifications, ancestral homes, and old urban streets preserve the city’s architectural legacy. Religious traditions remain central to community life, especially devotion to the Santo Niño, while celebrations such as the Sinulog festival unite sacred practice with dance, music, pageantry, and civic pride.</p>
       </div>
-      <aside class="reveal heritage-grid rounded-xl border p-7" style="border-color:var(--line); background-color:var(--surface)">
+      <aside class="reveal heritage-grid editorial-card rounded-2xl p-7 sm:p-8">
         <p class="text-xs font-bold uppercase tracking-[.2em] text-royal-red">Cultural identity</p>
         <dl class="mt-5 divide-y">
           <div class="py-4"><dt class="font-serif text-xl font-bold">Christian Heritage</dt><dd class="mt-1 text-sm" style="color:var(--muted)">Faith traditions rooted in Cebu’s earliest colonial history</dd></div>
@@ -39,11 +43,47 @@ import { highlights } from '../data/highlights';
     </div>
   </Section>
 
+  <section class="section-pad overflow-hidden">
+    <div class="page-shell grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
+      <div class="heritage-collage reveal relative min-h-[400px] sm:min-h-[500px] lg:min-h-[570px]">
+        <figure class="editorial-photo heritage-primary-photo absolute inset-y-0 left-0 w-[82%]">
+          <img src="/images/yap-sandiego.jpg" alt="Traditional exterior of the Yap-Sandiego Ancestral House in Cebu's Parian district" loading="lazy" />
+        </figure>
+        <figure class="editorial-photo heritage-secondary-photo absolute bottom-2 right-0 h-[43%] w-[46%] border-[8px] border-light-limestone shadow-2xl">
+          <img src="/images/colon-street.jpg" alt="Colon Street, a historic downtown street in Cebu City" loading="lazy" />
+        </figure>
+        <span class="absolute left-4 top-4 bg-light-limestone px-4 py-2 text-[10px] font-bold uppercase tracking-[.18em] text-charcoal shadow-lg sm:left-6 sm:top-6">Architecture · Memory · Place</span>
+      </div>
+      <div class="heritage-intro-copy reveal max-w-xl">
+        <p class="section-kicker">A heritage you can walk through</p>
+        <h2 class="font-serif text-4xl font-bold leading-[1.02] sm:text-5xl">Stories set in stone, wood, and city streets</h2>
+        <p class="mt-6 text-base leading-8" style="color:var(--muted)">Cebu’s heritage is not confined to a single monument. Historic homes in Parian, religious landmarks downtown, and long-established city streets offer different views of the communities and traditions that shaped the city.</p>
+        <a href="/landmarks" class="mt-7 inline-flex min-h-12 items-center gap-3 border-b border-antique-gold pb-2 text-sm font-bold text-royal-red transition hover:gap-5 dark:text-antique-gold">Explore the heritage collection <span aria-hidden="true">→</span></a>
+        <dl class="heritage-guide-stats mt-8 grid grid-cols-2 border-y" style="border-color:var(--line)">
+          <div class="py-5 pr-4">
+            <dt class="text-[11px] font-bold uppercase tracking-[.13em]" style="color:var(--text)">Landmarks in this guide</dt>
+            <dd class="mt-2">
+              <span class="font-serif text-4xl font-bold leading-none text-royal-red">{landmarks.length}</span>
+              <span class="mt-2 block text-xs leading-5" style="color:var(--muted)">From sacred sites to historic streets.</span>
+            </dd>
+          </div>
+          <div class="border-l py-5 pl-5" style="border-color:var(--line)">
+            <dt class="text-[11px] font-bold uppercase tracking-[.13em]" style="color:var(--text)">Cultural events in this guide</dt>
+            <dd class="mt-2">
+              <span class="font-serif text-4xl font-bold leading-none text-royal-red">{festivals.length}</span>
+              <span class="mt-2 block text-xs leading-5" style="color:var(--muted)">Including Sinulog and Fiesta Señor.</span>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
   <Section eyebrow="Featured Highlights" title="Begin your Cebu heritage journey" dark>
     <div class="grid gap-6 md:grid-cols-3">
       {highlights.map((item) => (
-        <article class="reveal group overflow-hidden rounded-xl border border-white/10 bg-white/[.03] transition hover:-translate-y-1">
-          <img src={item.image} alt={item.title} class="card-image w-full" loading="lazy" />
+        <article class="reveal group overflow-hidden rounded-2xl border border-white/10 bg-white/[.035] transition duration-300 hover:-translate-y-1.5 hover:border-antique-gold/40">
+          <div class="overflow-hidden"><img src={item.image} alt={item.title} class="card-image w-full transition duration-700 group-hover:scale-[1.04]" loading="lazy" /></div>
           <div class="p-6">
             <p class="text-[11px] font-bold uppercase tracking-[.18em] text-antique-gold">{item.category}</p>
             <h3 class="mt-3 font-serif text-2xl font-bold text-white">{item.title}</h3>
@@ -57,21 +97,33 @@ import { highlights } from '../data/highlights';
 
   <Section eyebrow="Explore More" title="Plan a meaningful discovery">
     <div class="grid gap-5 md:grid-cols-3">
-      <a href="/landmarks" class="reveal rounded-xl border p-7 transition hover:-translate-y-1" style="border-color:var(--line); background:var(--surface)">
+      <a href="/landmarks" class="reveal editorial-card rounded-2xl p-7 transition hover:-translate-y-1.5 sm:p-8">
         <p class="text-xs font-bold uppercase tracking-[.18em] text-royal-red">01 · Architecture</p>
         <h3 class="mt-4 font-serif text-3xl font-bold">Heritage &amp; Landmarks</h3>
         <p class="mt-3 text-sm leading-7" style="color:var(--muted)">Walk through churches, forts, ancestral homes, and historic streets.</p>
       </a>
-      <a href="/festivals" class="reveal rounded-xl border p-7 transition hover:-translate-y-1" style="border-color:var(--line); background:var(--surface)">
+      <a href="/festivals" class="reveal editorial-card rounded-2xl p-7 transition hover:-translate-y-1.5 sm:p-8">
         <p class="text-xs font-bold uppercase tracking-[.18em] text-royal-red">02 · Tradition</p>
         <h3 class="mt-4 font-serif text-3xl font-bold">Festivals &amp; Culture</h3>
         <p class="mt-3 text-sm leading-7" style="color:var(--muted)">Experience Cebuano devotion, heritage, performance, and civic pride.</p>
       </a>
-      <a href="/visit" class="reveal rounded-xl border p-7 transition hover:-translate-y-1" style="border-color:var(--line); background:var(--surface)">
+      <a href="/visit" class="reveal editorial-card rounded-2xl p-7 transition hover:-translate-y-1.5 sm:p-8">
         <p class="text-xs font-bold uppercase tracking-[.18em] text-royal-red">03 · Practical Guide</p>
         <h3 class="mt-4 font-serif text-3xl font-bold">Visitor Guide</h3>
         <p class="mt-3 text-sm leading-7" style="color:var(--muted)">Prepare for transport, weather, local customs, and a respectful visit.</p>
       </a>
     </div>
   </Section>
+
+  <section class="closing-invitation relative isolate overflow-hidden py-20 text-white sm:py-28">
+    <div class="absolute inset-y-0 right-0 hidden w-1/3 border-l border-antique-gold/20 lg:block"></div>
+    <div class="page-shell relative grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+      <div class="reveal max-w-3xl">
+        <p class="section-kicker text-antique-gold">Your Cebu story begins here</p>
+        <h2 class="font-serif text-4xl font-bold leading-tight sm:text-6xl">Come curious. Leave with a deeper sense of place.</h2>
+        <p class="mt-5 max-w-2xl text-base leading-8 text-coral-stone">Explore Cebu’s historic landmarks, living traditions, and practical visitor guidance before you go.</p>
+      </div>
+      <a href="/visit" class="reveal inline-flex min-h-14 items-center justify-center gap-3 bg-royal-red px-7 text-sm font-bold text-white transition hover:bg-deep-burgundy">Plan your visit <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
 </BaseLayout>

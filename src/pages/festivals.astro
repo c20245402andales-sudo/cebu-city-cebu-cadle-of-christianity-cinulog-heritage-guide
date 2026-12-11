@@ -6,22 +6,22 @@ import { festivals } from '../data/festivals';
 ---
 
 <BaseLayout title="Cebu Festivals & Living Traditions" pathname="/festivals" description="Learn about Sinulog, Gabii sa Kabilin, Fiesta Señor, and Cebu City Charter Day.">
-  <PageHeader title="Cebu's Festivals &amp; Living Traditions" subtitle="Celebrate Cebuano devotion, creativity, history, and community through traditions that bring sacred and civic life together." image="/images/yap-sandiego.jpg" />
+  <PageHeader title="Cebu's Festivals &amp; Living Traditions" subtitle="Celebrate Cebuano devotion, creativity, history, and community through traditions that bring sacred and civic life together." image="/images/sinulog.jpg" />
   <section class="section-pad">
     <div class="page-shell">
       <header class="reveal mb-10 max-w-3xl">
-        <p class="mb-3 text-xs font-bold uppercase tracking-[.24em] text-antique-gold">Festival Showcase</p>
+        <p class="section-kicker">Festival Showcase</p>
         <h2 class="font-serif text-4xl font-bold sm:text-5xl">A year of culture and community</h2>
       </header>
       <div class="grid gap-6">
-        {festivals.map((festival) => <FestivalCard {...festival} />)}
+        {festivals.map((festival, index) => <FestivalCard {...festival} featured={index === 0} />)}
       </div>
     </div>
   </section>
   <section class="section-pad border-t" style="border-color:var(--line)">
     <div class="page-shell grid gap-8 lg:grid-cols-[.75fr_1.25fr]">
       <header class="reveal">
-        <p class="mb-3 text-xs font-bold uppercase tracking-[.24em] text-antique-gold">Visitor Etiquette</p>
+        <p class="section-kicker">Visitor Etiquette</p>
         <h2 class="font-serif text-4xl font-bold">Celebrate respectfully</h2>
       </header>
       <div class="reveal grid gap-4 sm:grid-cols-2">
@@ -34,8 +34,9 @@ import { festivals } from '../data/festivals';
           'Follow local event guidelines and volunteer instructions.',
           'Prepare for large crowds during major festivals.',
         ].map((tip) => (
-          <div class="rounded-lg border p-4 text-sm leading-7" style="border-color:var(--line); background:var(--surface)">
-            <span class="mr-2 text-antique-gold">◆</span>{tip}
+          <div class="editorial-card flex min-h-24 items-center rounded-xl p-5 text-sm leading-6">
+            <span class="mr-3 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-royal-red text-xs text-white" aria-hidden="true">✓</span>
+            <span>{tip}</span>
           </div>
         ))}
       </div>
